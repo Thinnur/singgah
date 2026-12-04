@@ -17,6 +17,7 @@
   body { @apply bg-mist text-ink antialiased; }
   :focus-visible { @apply outline-2 outline-offset-2 outline-ink; }
   dialog::backdrop { background: rgb(20 33 61 / 0.45); }
+  html:has(.login-dialog[open]) { overflow: hidden; }
 }
 
 @layer components {

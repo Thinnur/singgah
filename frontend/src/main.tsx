@@ -16,9 +16,8 @@ import AdminStats from './pages/AdminStats.tsx';
 import AdminSsh from './pages/AdminSsh.tsx';
 
 const router = createBrowserRouter([
-  { path: '/', element: <Landing /> },
-  { path: '/login', element: <Login /> },
-  { path: '/panduan', element: <Guide /> },
+  { path: '/', element: <Landing />, children: [{ path: 'login', element: <Login /> }] },
+  { path: '/panduan', element: <Guide />, children: [{ path: 'masuk', element: <Login /> }] },
   { path: '/privasi', element: <Privacy /> },
   { path: '/ketentuan', element: <Terms /> },
   {

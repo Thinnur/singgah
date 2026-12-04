@@ -1,6 +1,6 @@
 import { Check, ChevronDown, Laptop, Smartphone, Terminal } from 'lucide-react';
 import { useLayoutEffect, useState } from 'react';
-import { Link } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import { Mark } from '../Layout.tsx';
 import { EXAMPLE_LABS } from '../lib/labs.ts';
 
@@ -75,7 +75,7 @@ export default function Guide() {
     ['Pasang WireGuard', <div className="space-y-3" aria-live="polite">{device.install}</div>],
     ['Masuk dengan akun UGM', <>
       <p>Pilih <strong>Masuk dengan Google</strong>, lalu gunakan akun <code>@mail.ugm.ac.id</code> atau <code>@ugm.ac.id</code>.</p>
-      <Link className="btn btn-primary" to="/login">Masuk dengan akun UGM</Link>
+      <Link to="masuk" state={{ openedHere: true }} aria-haspopup="dialog" className="btn btn-primary">Masuk dengan akun UGM</Link>
     </>],
     ['Ajukan akses lab', <>
       <p>Pilih satu lab dan durasi yang tersedia, lalu tekan <strong>Ajukan akses</strong>. Durasi yang tersedia adalah 1, 2, atau 4 jam sesuai batas lab.</p>
@@ -125,7 +125,7 @@ export default function Guide() {
           <Link to="/" className="inline-flex min-h-11 items-center gap-2 rounded-md text-lg font-extrabold">
             <Mark /> Singgah
           </Link>
-          <Link to="/login" className="btn btn-primary">Masuk</Link>
+          <Link to="masuk" state={{ openedHere: true }} aria-haspopup="dialog" className="btn btn-primary">Masuk</Link>
         </div>
       </header>
 
@@ -194,6 +194,7 @@ export default function Guide() {
         <Link to="/ketentuan" className="inline-flex min-h-11 items-center hover:underline">Ketentuan layanan</Link>
         <Link to="/akses" className="inline-flex min-h-11 items-center hover:underline">Buka akses lab</Link>
       </footer>
+      <Outlet />
     </>
   );
 }

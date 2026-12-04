@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Link } from 'react-router';
+import { Link, Outlet } from 'react-router';
 import { Mark } from '../Layout.tsx';
 import { EXAMPLE_LABS } from '../lib/labs.ts';
 
@@ -31,7 +31,7 @@ export default function Landing() {
           </Link>
           <nav aria-label="Menu utama" className="flex items-center gap-1 sm:gap-2">
             <Link to="/panduan" className="btn px-2 hover:bg-mist sm:px-4">Panduan</Link>
-            <Link to="/login" className="btn btn-primary px-3 sm:px-4">Masuk</Link>
+            <Link to="/login" state={{ openedHere: true }} aria-haspopup="dialog" className="btn btn-primary px-3 sm:px-4">Masuk</Link>
           </nav>
         </div>
       </header>
@@ -47,7 +47,7 @@ export default function Landing() {
                 Singgah memberi akses VPN sementara ke lab Teknologi Rekayasa Internet UGM untuk praktikum jarak jauh.
               </p>
               <div className="mt-7 flex flex-wrap items-center gap-3">
-                <Link to="/login" className="btn btn-primary min-h-12">Masuk dengan akun UGM</Link>
+                <Link to="/login" state={{ openedHere: true }} aria-haspopup="dialog" className="btn btn-primary min-h-12">Masuk dengan akun UGM</Link>
                 <a href="#cara-kerja" className="btn btn-ghost min-h-12">Lihat cara kerja</a>
               </div>
             </div>
@@ -130,6 +130,7 @@ export default function Landing() {
           <Link to="/ketentuan" className="inline-flex min-h-11 items-center hover:underline">Ketentuan layanan</Link>
         </nav>
       </footer>
+      <Outlet />
     </div>
   );
 }
