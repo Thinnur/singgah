@@ -52,7 +52,8 @@ export default function Layout() {
     <div className="flex min-h-dvh flex-col">
       <header className={`border-b ${adminArea ? 'border-white/15 bg-ink text-white' : 'border-line bg-white'}`}>
         <div className={`mx-auto flex items-center justify-between gap-4 px-4 py-2 ${width}`}>
-          <Link to={adminArea ? '/admin' : '/akses'} className={`flex min-h-11 items-center rounded-md text-lg font-extrabold tracking-tight ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
+          <Link to={adminArea ? '/admin' : '/akses'} className={`flex min-h-11 items-center gap-2.5 rounded-md text-lg font-extrabold tracking-tight ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
+            <Mark className={`size-8 ${adminArea ? 'rounded-lg ring-1 ring-white/25' : ''}`} />
             Singgah
           </Link>
           {me && (
