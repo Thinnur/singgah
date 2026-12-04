@@ -52,7 +52,7 @@ export function authRoutes(app: FastifyInstance): void {
     const email = normalizeEmail(claims.email);
     if (!isEmailAllowed(email, config.extraAllowedEmails)) return fail('EMAIL_NOT_ALLOWED');
     startSession(ctx, reply, email, typeof claims.name === 'string' && claims.name ? claims.name : email.split('@')[0]);
-    return reply.clearCookie('singgah_state', { path: '/' }).redirect('/');
+    return reply.clearCookie('singgah_state', { path: '/' }).redirect('/akses');
   });
 
   app.post('/auth/logout', async (req, reply) => {

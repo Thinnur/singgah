@@ -1,10 +1,12 @@
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
-import { Navigate, Outlet, RouterProvider, createBrowserRouter, useOutletContext } from 'react-router';
+import { Navigate, RouterProvider, createBrowserRouter } from 'react-router';
 import './index.css';
-import Layout, { type Ctx } from './Layout.tsx';
+import Layout from './Layout.tsx';
+import Landing from './pages/Landing.tsx';
 import Login from './pages/Login.tsx';
-import { Guide, Privacy, Terms } from './pages/Legal.tsx';
+import Guide from './pages/Guide.tsx';
+import { Privacy, Terms } from './pages/Legal.tsx';
 import Home from './pages/Home.tsx';
 import Result from './pages/Result.tsx';
 import AdminLeases from './pages/AdminLeases.tsx';
@@ -13,13 +15,8 @@ import AdminAudit from './pages/AdminAudit.tsx';
 import AdminStats from './pages/AdminStats.tsx';
 import AdminSsh from './pages/AdminSsh.tsx';
 
-// Cosmetic only: every /api/admin route checks the role on the server.
-function AdminOnly() {
-  const ctx = useOutletContext<Ctx>();
-  return ctx.me.role === 'admin' ? <Outlet context={ctx} /> : <Navigate to="/" replace />;
-}
-
 const router = createBrowserRouter([
+  { path: '/', element: <Landing /> },
   { path: '/login', element: <Login /> },
   { path: '/panduan', element: <Guide /> },
   { path: '/privasi', element: <Privacy /> },
@@ -27,11 +24,10 @@ const router = createBrowserRouter([
   {
     element: <Layout />,
     children: [
-      { index: true, element: <Home /> },
+      { path: 'akses', element: <Home /> },
       { path: 'hasil', element: <Result /> },
       {
         path: 'admin',
-        element: <AdminOnly />,
         children: [
           { index: true, element: <Navigate to="leases" replace /> },
           { path: 'leases', element: <AdminLeases /> },
@@ -41,9 +37,9 @@ const router = createBrowserRouter([
           { path: 'stats', element: <AdminStats /> },
         ],
       },
-      { path: '*', element: <Navigate to="/" replace /> },
     ],
   },
+  { path: '*', element: <Navigate to="/" replace /> },
 ]);
 
 createRoot(document.getElementById('root')!).render(

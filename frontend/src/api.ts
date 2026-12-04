@@ -17,6 +17,7 @@ export class ApiFailure extends Error implements ApiError {
 }
 
 export async function api<T>(method: 'GET' | 'POST' | 'PATCH', path: string, body?: unknown): Promise<T> {
+  const page = location.pathname;
   let res: Response;
   try {
     res = await fetch(path, {
@@ -28,7 +29,7 @@ export async function api<T>(method: 'GET' | 'POST' | 'PATCH', path: string, bod
   } catch {
     throw new ApiFailure(0, { code: 'NETWORK', message: 'Tidak bisa menghubungi server. Periksa koneksi lalu coba lagi.' });
   }
-  if (res.status === 401 && location.pathname !== '/login') location.assign('/login');
+  if (res.status === 401 && page !== '/login' && location.pathname === page) location.assign('/login');
   const data = await res.json().catch(() => null);
   if (!res.ok) {
     const e = data as Partial<ApiError> | null;

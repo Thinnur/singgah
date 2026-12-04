@@ -52,7 +52,7 @@ export default function AdminLabs() {
   return (
     <div className="space-y-8">
       <div>
-        <PageHead title="Lab">
+        <PageHead title="Kelola lab">
           Lab nonaktif tidak bisa diajukan, tapi lease yang sedang berjalan tetap sampai habis. CIDR tidak bisa diubah setelah lab dibuat.
         </PageHead>
         {error && <div className="mb-4"><Alert>{error}</Alert></div>}

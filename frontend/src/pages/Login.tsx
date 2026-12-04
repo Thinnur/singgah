@@ -1,5 +1,5 @@
-import { useEffect } from 'react';
-import { useNavigate, useSearchParams } from 'react-router';
+import { useEffect, useRef } from 'react';
+import { Link, useNavigate, useSearchParams } from 'react-router';
 import { api } from '../api.ts';
 import { Mark } from '../Layout.tsx';
 import { Alert } from '../ui.tsx';
@@ -13,15 +13,27 @@ const ERRORS: Record<string, string> = {
 export default function Login() {
   const error = useSearchParams()[0].get('error');
   const navigate = useNavigate();
+  const heading = useRef<HTMLHeadingElement>(null);
 
   // Already signed in (e.g. back button): skip the login screen.
-  useEffect(() => { api('GET', '/api/me').then(() => navigate('/', { replace: true }), () => {}); }, [navigate]);
+  useEffect(() => {
+    let active = true;
+    document.title = 'Masuk ke Singgah';
+    heading.current?.focus();
+    api('GET', '/api/me').then(() => { if (active) navigate('/akses', { replace: true }); }, () => {});
+    return () => {
+      active = false;
+      document.title = 'Singgah';
+    };
+  }, [navigate]);
 
   return (
     <main className="flex min-h-dvh items-center justify-center px-4 py-10">
       <div className="w-full max-w-sm">
-        <Mark className="size-12" />
-        <h1 className="mt-6 text-3xl font-extrabold tracking-tight">Masuk ke Singgah</h1>
+        <Link to="/" aria-label="Beranda Singgah" className="inline-flex rounded-xl">
+          <Mark className="size-12" />
+        </Link>
+        <h1 ref={heading} tabIndex={-1} className="mt-6 text-3xl font-extrabold tracking-tight">Masuk ke Singgah</h1>
         <p className="mt-3 text-[15px] leading-relaxed text-muted">
           Ajukan akses VPN sementara ke jaringan lab UGM. Akses berakhir otomatis sesuai durasi yang kamu pilih.
         </p>
