@@ -5,7 +5,7 @@ import Dashboard from './Dashboard.tsx';
 import RequestForm from './RequestForm.tsx';
 import SshAccounts from './SshAccounts.tsx';
 
-/** `/`: the active lease's dashboard, or the request form when there is none. */
+/** The active lease dashboard, or the request form when there is none. */
 export default function Home() {
   const [lease, setLease] = useState<LeaseView | null | undefined>(undefined);
   const [notice, setNotice] = useState('');
@@ -38,7 +38,9 @@ export default function Home() {
   return (
     <div className="space-y-4">
       {error && <Alert>{error}</Alert>}
-      {lease === undefined ? null : lease ? (
+      {lease === undefined ? (
+        !error && <p role="status" className="text-sm text-muted">Memeriksa akses lab…</p>
+      ) : lease ? (
         <Dashboard lease={lease} onReleased={released} />
       ) : (
         <>

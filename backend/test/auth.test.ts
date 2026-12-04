@@ -115,7 +115,7 @@ test('login redirect + callback', async () => {
   claims = tok();
   const ok = await cb();
   assert.equal(ok.statusCode, 302);
-  assert.equal(ok.headers.location, '/');
+  assert.equal(ok.headers.location, '/akses');
   const sid = cookieOf(ok, 'singgah_sid')!;
   assert.ok(sid);
   assert.match(String(ok.headers['set-cookie']), /HttpOnly[\s\S]*Secure|Secure[\s\S]*HttpOnly/);

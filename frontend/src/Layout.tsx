@@ -1,9 +1,7 @@
 import { useEffect, useState } from 'react';
-import { NavLink, Outlet, useLocation } from 'react-router';
+import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { api, errorText, type Me } from './api.ts';
 import { Alert } from './ui.tsx';
-
-export type Ctx = { me: Me };
 
 export function Mark({ className = 'size-8' }: { className?: string }) {
   return (
@@ -15,45 +13,80 @@ export function Mark({ className = 'size-8' }: { className?: string }) {
   );
 }
 
-const NAV = [
-  ['/', 'Akses Lab'], ['/admin/leases', 'Lease'], ['/admin/ssh', 'SSH'], ['/admin/labs', 'Lab'], ['/admin/audit', 'Audit'], ['/admin/stats', 'Statistik'],
+const ADMIN_NAV = [
+  ['/admin/leases', 'Akses VPN'], ['/admin/ssh', 'Akun SSH'], ['/admin/labs', 'Kelola lab'],
+  ['/admin/audit', 'Log audit'], ['/admin/stats', 'Statistik'],
 ] as const;
 
 export default function Layout() {
   const [me, setMe] = useState<Me | null>(null);
   const [error, setError] = useState('');
-  const wide = useLocation().pathname.startsWith('/admin');
+  const [loggingOut, setLoggingOut] = useState(false);
+  const adminArea = useMatch('/admin/*') !== null;
+  const canManage = me?.role === 'admin';
+  const width = adminArea ? 'max-w-6xl' : 'max-w-3xl';
 
   useEffect(() => { api<Me>('GET', '/api/me').then(setMe, (e) => setError(errorText(e))); }, []);
+  useEffect(() => {
+    document.title = `${adminArea ? 'Konsol admin' : 'Portal pengguna'} | Singgah`;
+    return () => { document.title = 'Singgah'; };
+  }, [adminArea]);
 
-  const logout = () => api('POST', '/auth/logout').finally(() => location.assign('/login'));
+  const logout = async () => {
+    setLoggingOut(true);
+    setError('');
+    try {
+      await api('POST', '/auth/logout');
+      location.replace('/');
+    } catch (e) {
+      setError(errorText(e));
+      setLoggingOut(false);
+    }
+  };
+
+  // The admin API also enforces this role on the server.
+  if (me && adminArea && !canManage) return <Navigate to="/akses" replace />;
 
   return (
     <div className="min-h-dvh">
-      <header className="border-b border-line bg-white">
-        <div className={`mx-auto flex items-center gap-3 px-4 py-3 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
-          <a href="/" className="flex items-center gap-2.5 rounded-md">
-            <Mark />
+      <header className={`border-b ${adminArea ? 'border-white/15 bg-ink text-white' : 'border-line bg-white'}`}>
+        <div className={`mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${width}`}>
+          <Link to={adminArea ? '/admin' : '/akses'} className={`flex items-center gap-2.5 rounded-md ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
+            <Mark className={`size-9 ${adminArea ? 'rounded-lg ring-1 ring-white/25' : ''}`} />
             <span className="leading-tight">
               <span className="block text-base font-extrabold tracking-tight">Singgah</span>
-              <span className="block text-xs text-muted">Akses Lab UGM</span>
+              <span className={`block text-xs ${adminArea ? 'font-semibold text-gold' : 'text-muted'}`}>
+                {adminArea ? 'Konsol admin' : 'Portal pengguna'}
+              </span>
             </span>
-          </a>
+          </Link>
           {me && (
-            <div className="ml-auto flex min-w-0 items-center gap-3">
-              <span className="hidden truncate text-sm text-muted sm:block" title={me.email}>{me.email}</span>
-              <a href="/panduan" className="btn btn-ghost min-h-9 px-3">Panduan</a>
-              <button type="button" onClick={logout} className="btn btn-ghost min-h-9 px-3">Keluar</button>
+            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
+              <span className={`mr-1 hidden max-w-48 truncate text-sm lg:block ${adminArea ? 'text-white/75' : 'text-muted'}`} title={me.email}>{me.email}</span>
+              {adminArea ? (
+                <Link to="/akses" className="btn border border-white/35 bg-ink text-white hover:bg-ink-soft focus-visible:outline-gold">Portal pengguna</Link>
+              ) : (
+                <>
+                  <Link to="/panduan" className="btn btn-ghost px-2 sm:px-3">Panduan</Link>
+                  {canManage && <Link to="/admin" className="btn btn-primary px-2 sm:px-3">Konsol admin</Link>}
+                </>
+              )}
+              <button
+                type="button" onClick={logout} disabled={loggingOut}
+                className={`btn px-2 sm:px-3 ${adminArea ? 'bg-ink text-white hover:bg-ink-soft focus-visible:outline-gold' : 'btn-ghost'}`}
+              >
+                {loggingOut ? 'Keluar…' : 'Keluar'}
+              </button>
             </div>
           )}
         </div>
-        {me?.role === 'admin' && (
-          <nav aria-label="Menu" className={`mx-auto -mb-px flex overflow-x-auto px-1.5 sm:gap-1 sm:px-2 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
-            {NAV.map(([to, label]) => (
+        {adminArea && canManage && (
+          <nav aria-label="Menu admin" className="mx-auto -mb-px flex max-w-6xl flex-wrap px-2 sm:gap-1">
+            {ADMIN_NAV.map(([to, label]) => (
               <NavLink
                 key={to} to={to} end
                 className={({ isActive }) =>
-                  `shrink-0 border-b-2 px-2.5 py-2.5 text-sm font-semibold sm:px-3 ${isActive ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
+                  `inline-flex min-h-11 items-center border-b-2 px-2.5 text-sm font-semibold focus-visible:outline-gold sm:px-3 ${isActive ? 'border-gold text-gold' : 'border-transparent text-white/75 hover:text-white'}`}
               >
                 {label}
               </NavLink>
@@ -61,9 +94,9 @@ export default function Layout() {
           </nav>
         )}
       </header>
-      <main className={`mx-auto px-4 py-6 sm:py-10 ${wide ? 'max-w-6xl' : 'max-w-3xl'}`}>
-        {error && <Alert>{error}</Alert>}
-        {me && <Outlet context={{ me } satisfies Ctx} />}
+      <main className={`mx-auto px-4 py-6 sm:py-10 ${width}`}>
+        {error && <div className={me ? 'mb-4' : ''}><Alert>{error}</Alert></div>}
+        {me ? <Outlet /> : !error && <p role="status" className="text-sm text-muted">Memuat portal…</p>}
       </main>
     </div>
   );

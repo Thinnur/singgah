@@ -45,7 +45,7 @@ export default function RequestForm() {
     }
   };
 
-  if (!labs || quota === null) return error ? <Alert>{error}</Alert> : null;
+  if (!labs || quota === null) return error ? <Alert>{error}</Alert> : <p role="status" className="text-sm text-muted">Memuat pilihan lab…</p>;
 
   return (
     <form onSubmit={submit} className="space-y-8">

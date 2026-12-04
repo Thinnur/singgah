@@ -43,7 +43,7 @@ export default function AdminLeases() {
 
   return (
     <div>
-      <PageHead title="Lease">Lease yang sedang berjalan dan riwayatnya. Data diperbarui otomatis.</PageHead>
+      <PageHead title="Akses VPN">Akses lab yang sedang berjalan dan riwayatnya. Data diperbarui otomatis.</PageHead>
 
       <div role="tablist" aria-label="Status lease" className="mb-4 inline-flex rounded-lg border border-line bg-white p-1">
         {TABS.map(([s, label]) => (

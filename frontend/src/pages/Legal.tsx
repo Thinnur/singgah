@@ -1,29 +1,24 @@
 import type { ReactNode } from 'react';
 import { Link } from 'react-router';
 import { Mark } from '../Layout.tsx';
+import { EXAMPLE_LABS } from '../lib/labs.ts';
 
 // Public pages (no session needed): guide, plus the privacy/terms links on the Google consent screen.
 function Doc({ title, dated = true, children }: { title: string; dated?: boolean; children: ReactNode }) {
   return (
     <main className="mx-auto max-w-2xl px-4 py-10">
-      <Link to="/login" className="inline-flex items-center gap-2 font-bold"><Mark className="size-8" /> Singgah</Link>
+      <Link to="/" className="inline-flex items-center gap-2 font-bold"><Mark className="size-8" /> Singgah</Link>
       <h1 className="mt-8 text-3xl font-extrabold tracking-tight">{title}</h1>
       {dated && <p className="mt-2 text-sm text-muted">Berlaku sejak 13 November 2026</p>}
       <div className="mt-6 space-y-4 text-[15px] leading-relaxed [&_h2]:mt-8 [&_h2]:text-lg [&_h2]:font-bold [&_ul]:list-disc [&_ul]:space-y-1 [&_ul]:pl-5">
         {children}
       </div>
       <p className="mt-10 text-sm text-muted">
-        <Link to="/panduan" className="underline">Panduan</Link> · <Link to="/privasi" className="underline">Kebijakan privasi</Link> · <Link to="/ketentuan" className="underline">Ketentuan layanan</Link> · <Link to="/" className="underline">Buka portal</Link>
+        <Link to="/panduan" className="underline">Panduan</Link> · <Link to="/privasi" className="underline">Kebijakan privasi</Link> · <Link to="/ketentuan" className="underline">Ketentuan layanan</Link> · <Link to="/akses" className="underline">Buka portal</Link>
       </p>
     </main>
   );
 }
-
-const LABS = [
-  ['Lab Cloud Computing', '192.168.10.0/24', '192.168.10.10', 'cloud.lab'],
-  ['Lab Cyber Security', '192.168.20.0/24', '192.168.20.10', 'cyber.lab'],
-  ['Lab Jaringan Komputer', '192.168.30.0/24', '192.168.30.10', 'jarkom.lab'],
-] as const;
 
 export function Guide() {
   return (
@@ -38,15 +33,15 @@ export function Guide() {
       </ul>
 
       <h2>2. Masuk</h2>
-      <p>Buka <b>singgah.akzara.id</b> lalu pilih <b>Masuk dengan Google</b>. Gunakan akun <code>@mail.ugm.ac.id</code> atau <code>@ugm.ac.id</code>.</p>
+      <p>Pilih <Link to="/login" className="underline">Masuk dengan akun UGM</Link>, lalu <b>Masuk dengan Google</b>. Gunakan akun <code>@mail.ugm.ac.id</code> atau <code>@ugm.ac.id</code>.</p>
 
       <h2>3. Ajukan akses</h2>
       <p>Pilih lab yang kamu butuhkan dan durasinya (1, 2, atau 4 jam, tidak melebihi batas lab), lalu tekan <b>Ajukan akses</b>. Kuota per orang 8 jam per hari, dan pulih pukul 00.00 WIB. Kamu hanya bisa punya satu akses aktif dalam satu waktu.</p>
 
       <h2>4. Pasang konfigurasi</h2>
       <ul>
-        <li><b>HP:</b> di aplikasi WireGuard tekan <b>+</b> → <b>Scan from QR code</b>, lalu arahkan kamera ke QR di layar.</li>
-        <li><b>Laptop:</b> tekan <b>Unduh .conf</b>, lalu di aplikasi WireGuard pilih <b>Import tunnel(s) from file</b>.</li>
+        <li><b>Satu perangkat (HP atau laptop):</b> tekan <b>Unduh file .conf</b>, lalu impor file itu dari aplikasi WireGuard.</li>
+        <li><b>QR tampil di perangkat lain:</b> di aplikasi WireGuard pada HP, tekan <b>+</b> lalu pindai QR.</li>
         <li><b>Linux:</b> <code>sudo wg-quick up ./singgah-cyber.conf</code> (sesuaikan nama file). Kalau muncul <code>resolvconf: command not found</code> (Debian atau distro minimal), pasang paket <code>openresolv</code> lalu ulangi.</li>
       </ul>
       <p><b>Konfigurasi hanya ditampilkan sekali.</b> Kalau hilang sebelum dipasang, lepas lease lalu ajukan lagi. Jangan bagikan konfigurasimu ke orang lain.</p>
@@ -59,8 +54,8 @@ export function Guide() {
         <table className="w-full text-left text-sm">
           <thead><tr className="border-b border-line text-muted"><th className="py-2 pr-4 font-semibold">Lab</th><th className="py-2 pr-4 font-semibold">Subnet</th><th className="py-2 font-semibold">VM target</th></tr></thead>
           <tbody>
-            {LABS.map(([name, net, ip, host]) => (
-              <tr key={net} className="border-b border-line"><td className="py-2 pr-4">{name}</td><td className="py-2 pr-4"><code>{net}</code></td><td className="py-2"><a href={`http://${host}`} className="underline"><code>{host}</code></a> <span className="text-muted">(<code>{ip}</code>)</span></td></tr>
+            {EXAMPLE_LABS.map(({ name, subnet, ip, host }) => (
+              <tr key={subnet} className="border-b border-line"><td className="py-2 pr-4">{name}</td><td className="py-2 pr-4"><code>{subnet}</code></td><td className="py-2"><a href={`http://${host}`} className="underline"><code>{host}</code></a> <span className="text-muted">(<code>{ip}</code>)</span></td></tr>
             ))}
           </tbody>
         </table>

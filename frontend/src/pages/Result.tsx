@@ -7,7 +7,7 @@ import { Alert, PageHead } from '../ui.tsx';
 
 const STEPS = [
   ['Pasang aplikasi WireGuard', 'Tersedia gratis di Play Store, App Store, dan wireguard.com untuk laptop.'],
-  ['Tambahkan tunnel', 'Di HP, pilih tambah tunnel lalu scan QR. Di laptop, impor file .conf yang kamu unduh.'],
+  ['Tambahkan tunnel', 'Unduh file .conf dan impor ke WireGuard di perangkat yang sama. Jika QR tampil di perangkat lain, pindai dari aplikasi WireGuard di HP.'],
   ['Aktifkan tunnel', 'Nyalakan tunnel Singgah. Akses lab terbuka sampai lease berakhir.'],
 ] as const;
 
@@ -28,7 +28,7 @@ export default function Result() {
       <div className="space-y-4">
         <PageHead title="Konfigurasi sudah tidak tersedia" />
         <Alert tone="warn">Konfigurasi ini hanya ditampilkan sekali. Kalau hilang, lepas lease lalu ajukan lagi.</Alert>
-        <Link to="/" className="btn btn-primary">Ke dashboard</Link>
+        <Link to="/akses" className="btn btn-primary">Kembali ke akses lab</Link>
       </div>
     );
   }
@@ -76,7 +76,7 @@ export default function Result() {
         </ol>
       </div>
 
-      <Link to="/" className="btn btn-ghost w-full sm:w-auto">Lanjut ke dashboard</Link>
+      <Link to="/akses" className="btn btn-ghost w-full sm:w-auto">Lanjut ke akses lab</Link>
     </div>
   );
 }

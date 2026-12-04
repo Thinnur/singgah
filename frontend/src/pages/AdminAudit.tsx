@@ -48,7 +48,7 @@ export default function AdminAudit() {
 
   return (
     <div>
-      <PageHead title="Audit">Telusuri siapa memakai IP tunnel tertentu dan kapan. Waktu dalam WIB, maksimal 500 baris terbaru.</PageHead>
+      <PageHead title="Log audit">Telusuri siapa memakai IP tunnel tertentu dan kapan. Waktu dalam WIB, maksimal 500 baris terbaru.</PageHead>
 
       <form onSubmit={submit} className="panel mb-6 grid gap-4 p-5 sm:grid-cols-2 lg:grid-cols-[1fr_1.4fr_1fr_1fr_auto] lg:items-end">
         <div><label htmlFor="f-ip" className="label">IP tunnel</label><input {...field('ip')} placeholder="10.8.0.2" inputMode="decimal" /></div>
