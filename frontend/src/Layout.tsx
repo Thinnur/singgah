@@ -50,7 +50,7 @@ export default function Layout() {
   return (
     <div className="min-h-dvh">
       <header className={`border-b ${adminArea ? 'border-white/15 bg-ink text-white' : 'border-line bg-white'}`}>
-        <div className={`mx-auto flex flex-wrap items-center justify-between gap-3 px-4 py-3 ${width}`}>
+        <div className={`mx-auto flex flex-wrap items-center justify-between gap-x-3 px-4 py-2 sm:py-3 ${width}`}>
           <Link to={adminArea ? '/admin' : '/akses'} className={`flex items-center gap-2.5 rounded-md ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
             <Mark className={`size-9 ${adminArea ? 'rounded-lg ring-1 ring-white/25' : ''}`} />
             <span className="leading-tight">
@@ -63,17 +63,19 @@ export default function Layout() {
           {me && (
             <div className="flex flex-wrap items-center gap-1 sm:gap-2">
               <span className={`mr-1 hidden max-w-48 truncate text-sm lg:block ${adminArea ? 'text-white/75' : 'text-muted'}`} title={me.email}>{me.email}</span>
-              {adminArea ? (
-                <Link to="/akses" className="btn border border-white/35 bg-ink text-white hover:bg-ink-soft focus-visible:outline-gold">Portal pengguna</Link>
-              ) : (
-                <>
-                  <Link to="/panduan" className="btn btn-ghost px-2 sm:px-3">Panduan</Link>
-                  {canManage && <Link to="/admin" className="btn btn-primary px-2 sm:px-3">Konsol admin</Link>}
-                </>
+              {!adminArea && (
+                <Link to="/panduan" className="btn px-2 font-medium text-muted hover:text-ink hover:underline underline-offset-4">Panduan</Link>
+              )}
+              {canManage && (
+                <Link to={adminArea ? '/akses' : '/admin'} className={`btn group px-1 ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
+                  <span className={`rounded-md px-2 py-1 transition-colors ${adminArea ? 'bg-white/10 group-hover:bg-white/20' : 'bg-mist group-hover:bg-line'}`}>
+                    {adminArea ? 'Portal pengguna' : 'Konsol admin'}
+                  </span>
+                </Link>
               )}
               <button
                 type="button" onClick={logout} disabled={loggingOut}
-                className={`btn px-2 sm:px-3 ${adminArea ? 'bg-ink text-white hover:bg-ink-soft focus-visible:outline-gold' : 'btn-ghost'}`}
+                className={`btn min-w-11 px-2 font-medium hover:underline underline-offset-4 ${adminArea ? 'text-white/80 hover:text-white focus-visible:outline-gold' : 'text-muted hover:text-ink'}`}
               >
                 {loggingOut ? 'Keluar…' : 'Keluar'}
               </button>
