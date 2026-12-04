@@ -1,3 +1,4 @@
+import { LogOut } from 'lucide-react';
 import { useEffect, useState } from 'react';
 import { Link, Navigate, NavLink, Outlet, useMatch } from 'react-router';
 import { api, errorText, type Me } from './api.ts';
@@ -28,7 +29,7 @@ export default function Layout() {
 
   useEffect(() => { api<Me>('GET', '/api/me').then(setMe, (e) => setError(errorText(e))); }, []);
   useEffect(() => {
-    document.title = `${adminArea ? 'Konsol admin' : 'Portal pengguna'} | Singgah`;
+    document.title = `${adminArea ? 'Admin' : 'Akses lab'} | Singgah`;
     return () => { document.title = 'Singgah'; };
   }, [adminArea]);
 
@@ -48,58 +49,51 @@ export default function Layout() {
   if (me && adminArea && !canManage) return <Navigate to="/akses" replace />;
 
   return (
-    <div className="min-h-dvh">
+    <div className="flex min-h-dvh flex-col">
       <header className={`border-b ${adminArea ? 'border-white/15 bg-ink text-white' : 'border-line bg-white'}`}>
-        <div className={`mx-auto flex flex-wrap items-center justify-between gap-x-3 px-4 py-2 sm:py-3 ${width}`}>
-          <Link to={adminArea ? '/admin' : '/akses'} className={`flex items-center gap-2.5 rounded-md ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
-            <Mark className={`size-9 ${adminArea ? 'rounded-lg ring-1 ring-white/25' : ''}`} />
-            <span className="leading-tight">
-              <span className="block text-base font-extrabold tracking-tight">Singgah</span>
-              <span className={`block text-xs ${adminArea ? 'font-semibold text-gold' : 'text-muted'}`}>
-                {adminArea ? 'Konsol admin' : 'Portal pengguna'}
-              </span>
-            </span>
+        <div className={`mx-auto flex items-center justify-between gap-4 px-4 py-2 ${width}`}>
+          <Link to={adminArea ? '/admin' : '/akses'} className={`flex min-h-11 items-center rounded-md text-lg font-extrabold tracking-tight ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
+            Singgah
           </Link>
           {me && (
-            <div className="flex flex-wrap items-center gap-1 sm:gap-2">
-              <span className={`mr-1 hidden max-w-48 truncate text-sm lg:block ${adminArea ? 'text-white/75' : 'text-muted'}`} title={me.email}>{me.email}</span>
-              {!adminArea && (
-                <Link to="/panduan" className="btn px-2 font-medium text-muted hover:text-ink hover:underline underline-offset-4">Panduan</Link>
-              )}
-              {canManage && (
-                <Link to={adminArea ? '/akses' : '/admin'} className={`btn group px-1 ${adminArea ? 'focus-visible:outline-gold' : ''}`}>
-                  <span className={`rounded-md px-2 py-1 transition-colors ${adminArea ? 'bg-white/10 group-hover:bg-white/20' : 'bg-mist group-hover:bg-line'}`}>
-                    {adminArea ? 'Portal pengguna' : 'Konsol admin'}
-                  </span>
-                </Link>
-              )}
-              <button
-                type="button" onClick={logout} disabled={loggingOut}
-                className={`btn min-w-11 px-2 font-medium hover:underline underline-offset-4 ${adminArea ? 'text-white/80 hover:text-white focus-visible:outline-gold' : 'text-muted hover:text-ink'}`}
-              >
-                {loggingOut ? 'Keluar…' : 'Keluar'}
-              </button>
-            </div>
+            <button
+              type="button" onClick={logout} disabled={loggingOut} aria-busy={loggingOut} aria-label="Keluar" title="Keluar"
+              className={`grid size-11 shrink-0 place-items-center rounded-lg transition-colors disabled:opacity-50 ${adminArea ? 'hover:bg-white/10 focus-visible:outline-gold' : 'hover:bg-mist'}`}
+            >
+              <LogOut size={20} aria-hidden="true" />
+            </button>
           )}
         </div>
-        {adminArea && canManage && (
+      </header>
+      {adminArea && canManage && (
+        <div className="border-b border-line bg-white">
           <nav aria-label="Menu admin" className="mx-auto -mb-px flex max-w-6xl flex-wrap px-2 sm:gap-1">
             {ADMIN_NAV.map(([to, label]) => (
               <NavLink
                 key={to} to={to} end
                 className={({ isActive }) =>
-                  `inline-flex min-h-11 items-center border-b-2 px-2.5 text-sm font-semibold focus-visible:outline-gold sm:px-3 ${isActive ? 'border-gold text-gold' : 'border-transparent text-white/75 hover:text-white'}`}
+                  `inline-flex min-h-11 items-center border-b-2 px-2.5 text-sm font-semibold sm:px-3 ${isActive ? 'border-ink text-ink' : 'border-transparent text-muted hover:text-ink'}`}
               >
                 {label}
               </NavLink>
             ))}
           </nav>
-        )}
-      </header>
-      <main className={`mx-auto px-4 py-6 sm:py-10 ${width}`}>
+        </div>
+      )}
+      <main className={`mx-auto w-full flex-1 px-4 py-6 sm:py-10 ${width}`}>
         {error && <div className={me ? 'mb-4' : ''}><Alert>{error}</Alert></div>}
         {me ? <Outlet /> : !error && <p role="status" className="text-sm text-muted">Memuat portal…</p>}
       </main>
+      {me && (
+        <footer className={`mx-auto flex w-full flex-wrap gap-x-5 border-t border-line px-4 text-sm font-medium text-muted ${width}`}>
+          <Link to="/panduan" className="inline-flex min-h-11 items-center hover:text-ink hover:underline">Panduan</Link>
+          {canManage && (
+            <Link to={adminArea ? '/akses' : '/admin'} className="inline-flex min-h-11 items-center hover:text-ink hover:underline">
+              {adminArea ? 'Akses lab saya' : 'Admin'}
+            </Link>
+          )}
+        </footer>
+      )}
     </div>
   );
 }
