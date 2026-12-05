@@ -50,7 +50,7 @@ ssh laptop-s5 'sudo TEST_MODE=1 PUBLIC_URL=http://localhost:8780 bash /tmp/insta
 ssh laptop-s5 'sudo bash /opt/singgah/infra/laptop/deploy.sh'
 ```
 
-`deploy.sh`: `git pull --ff-only`, pasang file unit systemd dari checkout terbaru lalu `daemon-reload`, `npm ci`, build frontend (bila ada), pasang `s5-labs` dan `s5-selftest` ke `/usr/local/sbin/` serta drop-in logind, lalu restart `s5-labs`, `singgah-worker`, `singgah-api`.
+`deploy.sh`: `git checkout main` lalu `git pull --ff-only` (gagal bila ada perubahan lokal yang bentrok), pasang file unit systemd dari checkout terbaru lalu `daemon-reload`, `npm ci`, build frontend (bila ada), pasang `s5-labs` dan `s5-selftest` ke `/usr/local/sbin/` serta drop-in logind, lalu restart `s5-labs`, `singgah-worker`, `singgah-api`.
 
 **Uji mandiri:** `sudo s5-selftest` (lease lewat database, aman di produksi) dan `sudo s5-selftest --api` (lewat API, butuh `TEST_MODE=1`). Mode `--api` login sebagai `selftest-admin@singgah.invalid` (admin) dan `selftest-api@singgah.invalid` (pemohon). Domain `.invalid` tidak mungkin lolos verifikasi Google, jadi identitas ini hanya bisa dipakai lewat test-login. Keduanya wajib ada di `EXTRA_ALLOWED_EMAILS`, dan yang admin juga di `ADMIN_EMAILS`; kalau belum, skrip langsung berhenti dengan pesan.
 

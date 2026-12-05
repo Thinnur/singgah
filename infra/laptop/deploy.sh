@@ -4,6 +4,7 @@
 set -euo pipefail
 export PATH=/opt/node-v24.22.1/bin:$PATH   # npm ber-shebang "env node": jangan sampai jalan di node sistem v20
 cd /opt/singgah
+git checkout -q main   # checkout branch lain (sisa uji) membuat pull tidak membawa main
 git pull --ff-only
 # unit dari checkout yang baru di-pull, sebelum restart apa pun
 install -m 644 infra/laptop/s5-labs.service infra/laptop/singgah-api.service infra/laptop/singgah-worker.service \
