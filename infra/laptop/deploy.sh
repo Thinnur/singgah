@@ -6,6 +6,8 @@ export PATH=/opt/node-v24.22.1/bin:$PATH   # npm ber-shebang "env node": jangan 
 cd /opt/singgah
 git checkout -q main   # checkout branch lain (sisa uji) membuat pull tidak membawa main
 git pull --ff-only
+# bash terus menjalankan isi lama yang sudah terbaca; jalankan ulang versi hasil pull (sekali)
+[ -n "${SINGGAH_DEPLOY_REEXEC:-}" ] || SINGGAH_DEPLOY_REEXEC=1 exec bash "$0" "$@"
 # unit dari checkout yang baru di-pull, sebelum restart apa pun
 install -m 644 infra/laptop/s5-labs.service infra/laptop/singgah-api.service infra/laptop/singgah-worker.service \
   'infra/laptop/s5-lab-web@.service' infra/laptop/singgah-autodeploy.service infra/laptop/singgah-autodeploy.timer \
