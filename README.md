@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="docs/gambar/logo-singgah.png" alt="Logo Singgah" width="80" height="80">
+  <img src="frontend/public/favicon.png" alt="Logo Singgah" width="80" height="80">
 </p>
 
 <h1 align="center">Singgah</h1>
@@ -28,7 +28,7 @@
 
 ## Tampilan
 
-[![Beranda Singgah dengan simulasi pilihan lab Cloud, Cyber, dan Jaringan](docs/gambar/beranda.png)](https://singgah.akzara.id/)
+[![Beranda Singgah dengan simulasi pilihan lab Cloud, Cyber, dan Jaringan](frontend/public/og-singgah.png)](https://singgah.akzara.id/)
 
 Singgah adalah *proof of concept* dari mata kuliah Komputasi Awan, Teknologi Rekayasa Internet, Sekolah Vokasi UGM. Simulasi pada beranda bisa dicoba tanpa masuk. Tangkapan layar portal dan konsol di bawah memakai data contoh.
 
