@@ -26,7 +26,9 @@ ssh laptop-s5 'sudo TEST_MODE=1 PUBLIC_URL=http://localhost:8780 bash /tmp/insta
 
 `install.sh` aman diulang: deploy key, Node, user, clone, dan `singgah.env` yang sudah ada tidak ditimpa. Variabel yang diberikan lewat environment (contoh di atas) hanya dipakai saat `singgah.env` pertama kali dibuat. Untuk produksi, ubah `singgah.env`: `TEST_MODE=0`, `PUBLIC_URL=https://singgah.akzara.id`, isi `GOOGLE_CLIENT_ID`/`GOOGLE_CLIENT_SECRET` dan `ADMIN_EMAILS`, lalu `sudo systemctl restart singgah-api singgah-worker`. Saat pertama kali dipasang, `s5-labs` lama disimpan sebagai `/usr/local/sbin/s5-labs.bak-pre-singgah`.
 
-**Perbarui (redeploy)** setelah push ke `main`:
+**Auto-deploy:** `singgah-autodeploy.timer` (dipasang dan di-enable `deploy.sh`) tiap 5 menit menjalankan [`autodeploy.sh`](autodeploy.sh): `git fetch`, lalu `deploy.sh` hanya bila `origin/main` punya commit baru. Jadi push ke `main` tayang paling lambat ~5 menit kemudian, dan **setiap deploy memutus semua sesi SSH lab** (restart `s5-labs`). Deploy yang gagal setelah `git pull` tidak diulang otomatis: cek `journalctl -u singgah-autodeploy` lalu jalankan `deploy.sh` manual. Matikan: `sudo systemctl disable --now singgah-autodeploy.timer` (deploy berikutnya meng-enable lagi, jadi hapus juga barisnya di `deploy.sh` bila ingin permanen).
+
+**Perbarui manual (redeploy)** setelah push ke `main`:
 
 ```
 ssh laptop-s5 'sudo bash /opt/singgah/infra/laptop/deploy.sh'

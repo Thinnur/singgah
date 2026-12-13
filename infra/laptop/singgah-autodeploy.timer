@@ -1,0 +1,9 @@
+[Unit]
+Description=Cek commit baru Singgah tiap 5 menit
+
+[Timer]
+OnBootSec=5min
+OnUnitInactiveSec=5min
+
+[Install]
+WantedBy=timers.target

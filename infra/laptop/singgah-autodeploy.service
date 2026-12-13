@@ -1,0 +1,10 @@
+[Unit]
+Description=Singgah auto-deploy (deploy.sh bila origin/main berubah)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=oneshot
+# git fetch lewat deploy key di /root/.ssh (Host github-singgah)
+Environment=HOME=/root
+ExecStart=/bin/bash /opt/singgah/infra/laptop/autodeploy.sh

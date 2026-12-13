@@ -8,8 +8,10 @@ git checkout -q main   # checkout branch lain (sisa uji) membuat pull tidak memb
 git pull --ff-only
 # unit dari checkout yang baru di-pull, sebelum restart apa pun
 install -m 644 infra/laptop/s5-labs.service infra/laptop/singgah-api.service infra/laptop/singgah-worker.service \
-  'infra/laptop/s5-lab-web@.service' /etc/systemd/system/
+  'infra/laptop/s5-lab-web@.service' infra/laptop/singgah-autodeploy.service infra/laptop/singgah-autodeploy.timer \
+  /etc/systemd/system/
 systemctl daemon-reload
+systemctl enable --quiet --now singgah-autodeploy.timer
 # halaman uji per lab (ikut start/restart bersama s5-labs); daftar lab dari LABS di s5-labs
 for l in $(sed -n 's/^LABS="\([^"]*\)".*/\1/p' infra/laptop/s5-labs); do systemctl enable --quiet "s5-lab-web@${l%%:*}"; done
 npm ci
